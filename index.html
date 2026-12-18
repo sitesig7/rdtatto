@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RD Tatto | Estúdio de Tatuagem em Nova Friburgo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0b0c;
-      --bg-card: #141417;
+      --bg: #09090b;
+      --bg-elevated: #111115;
+      --bg-card: #15151a;
       --text: #f5f5f7;
-      --muted: #b3b3bc;
+      --muted: #b4b4be;
       --accent: #e11d2a;
       --accent-hover: #be121e;
-      --border: rgba(255, 255, 255, 0.1);
+      --accent-glow: rgba(225, 29, 42, 0.35);
+      --border: rgba(255, 255, 255, 0.11);
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -26,25 +32,41 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(225, 29, 42, 0.12), transparent 40%),
+        radial-gradient(circle at 15% 55%, rgba(225, 29, 42, 0.07), transparent 45%);
+    }
+
+    /* Barra de progresso no topo */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #9f121d, var(--accent), #ff4d58);
+      z-index: 50;
+      transition: width 0.12s linear;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 11, 12, 0.9);
-      backdrop-filter: blur(8px);
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.84);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 15px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -53,12 +75,18 @@
     }
 
     .brand {
+      font-family: "Cinzel", Georgia, serif;
       font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.08em;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--text);
       text-decoration: none;
+      transition: transform 0.35s var(--ease-smooth);
+    }
+
+    .brand:hover {
+      transform: scale(1.02);
     }
 
     .brand span {
@@ -68,98 +96,149 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
-    .nav-links a {
+    .nav-links a:not(.btn) {
+      font-family: "Oswald", sans-serif;
+      position: relative;
       color: var(--muted);
       text-decoration: none;
       font-size: 0.95rem;
-      font-weight: 500;
-      transition: color 0.2s ease;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 0;
+      transition: color 0.3s var(--ease-smooth);
     }
 
-    .nav-links a:hover {
+    .nav-links a:not(.btn)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.35s var(--ease-smooth);
+    }
+
+    .nav-links a:not(.btn):hover {
       color: var(--text);
     }
 
+    .nav-links a:not(.btn):hover::after {
+      width: 100%;
+    }
+
     .btn {
-      display: inline-block;
+      font-family: "Oswald", sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       background: var(--accent);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 12px 22px;
       border-radius: 6px;
-      border: none;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 6px 20px -6px var(--accent-glow);
+      transition:
+        background-color 0.3s var(--ease-smooth),
+        transform 0.35s var(--ease-smooth),
+        box-shadow 0.35s var(--ease-smooth);
     }
 
     .btn:hover {
       background: var(--accent-hover);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(225, 29, 42, 0.55);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .btn-outline {
-      display: inline-block;
+      font-family: "Oswald", sans-serif;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       color: var(--text);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       padding: 12px 20px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      transition: border-color 0.2s ease, background 0.2s ease;
+      background: rgba(255, 255, 255, 0.02);
+      transition:
+        border-color 0.3s var(--ease-smooth),
+        background-color 0.3s var(--ease-smooth),
+        transform 0.35s var(--ease-smooth);
     }
 
     .btn-outline:hover {
       border-color: var(--accent);
-      background: rgba(225, 29, 42, 0.08);
+      background: rgba(225, 29, 42, 0.12);
+      transform: translateY(-2px);
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 64px 24px;
+      padding: 72px 24px;
     }
 
     .hero {
-      padding: 84px 24px 72px;
-      max-width: 1080px;
+      position: relative;
+      padding: 92px 24px 78px;
+      max-width: 1120px;
       margin: 0 auto;
       border-bottom: 1px solid var(--border);
     }
 
     .tag {
+      font-family: "Oswald", sans-serif;
       display: inline-block;
       color: var(--accent);
       font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 6vw, 4.2rem);
-      line-height: 1.05;
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(2.2rem, 5.8vw, 4.3rem);
+      line-height: 1.08;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.02em;
-      max-width: 18ch;
-      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+      max-width: 17ch;
+      margin-bottom: 22px;
     }
 
     h1 span {
       color: var(--accent);
+      text-shadow: 0 0 28px rgba(225, 29, 42, 0.35);
     }
 
     .hero p {
       color: var(--muted);
       max-width: 56ch;
-      font-size: 1.05rem;
-      margin-bottom: 28px;
+      font-size: 1.04rem;
+      margin-bottom: 30px;
     }
 
     .actions {
@@ -169,32 +248,170 @@
     }
 
     h2 {
-      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-family: "Cinzel", Georgia, serif;
+      font-size: clamp(1.6rem, 3.6vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
     }
 
     .section-sub {
       color: var(--muted);
-      margin-bottom: 32px;
       max-width: 60ch;
+      font-size: 0.98rem;
+    }
+
+    /* Galeria de 5 imagens de demonstração do perfil */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition:
+        transform 0.45s var(--ease-smooth),
+        border-color 0.45s var(--ease-smooth),
+        box-shadow 0.45s var(--ease-smooth);
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(225, 29, 42, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85), 0 0 24px -10px var(--accent-glow);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #101014;
+      overflow: hidden;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-smooth);
+    }
+
+    .gallery-card:hover .thumb-wrap img {
+      transform: scale(1.06);
+    }
+
+    .demo-art {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px;
+      background:
+        linear-gradient(165deg, rgba(225, 29, 42, 0.22) 0%, rgba(15, 15, 19, 0.94) 55%, #09090b 100%);
+      position: relative;
+    }
+
+    .demo-art::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .demo-badge {
+      font-family: "Oswald", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ff6b75;
+      position: relative;
+      z-index: 1;
+    }
+
+    .demo-motif {
+      font-family: "Cinzel", serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .demo-foot {
+      font-size: 0.78rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-meta {
+      padding: 16px 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-meta h3 {
+      font-family: "Oswald", sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-meta p {
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 20px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 24px;
+      border-radius: 12px;
+      padding: 26px;
+      transition:
+        transform 0.4s var(--ease-smooth),
+        border-color 0.4s var(--ease-smooth),
+        background-color 0.4s var(--ease-smooth);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(225, 29, 42, 0.45);
+      background: #191920;
     }
 
     .card h3 {
-      font-size: 1.1rem;
+      font-family: "Oswald", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       margin-bottom: 8px;
       color: var(--text);
     }
@@ -205,20 +422,21 @@
     }
 
     .cta-box {
-      background: linear-gradient(135deg, rgba(225, 29, 42, 0.16), rgba(20, 20, 23, 0.95));
-      border: 1px solid rgba(225, 29, 42, 0.35);
-      border-radius: 12px;
-      padding: 36px 28px;
+      background: linear-gradient(135deg, rgba(225, 29, 42, 0.18), rgba(21, 21, 26, 0.96));
+      border: 1px solid rgba(225, 29, 42, 0.38);
+      border-radius: 14px;
+      padding: 38px 30px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 24px;
       flex-wrap: wrap;
+      box-shadow: 0 20px 45px -24px rgba(225, 29, 42, 0.45);
     }
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 24px;
+      padding: 30px 24px;
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
@@ -228,14 +446,53 @@
       color: var(--text);
       text-decoration: none;
       font-weight: 600;
+      transition: color 0.25s ease;
     }
 
     footer a:hover {
       color: var(--accent);
     }
+
+    /* Animações suaves de entrada */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.75s var(--ease-smooth),
+        transform 0.75s var(--ease-smooth);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero .reveal {
+      transition-delay: var(--delay, 0ms);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn,
+      .btn-outline,
+      .gallery-card,
+      .card,
+      .thumb-wrap img {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header>
     <nav class="nav">
       <a href="#" class="brand">RD <span>TATTO</span></a>
@@ -251,58 +508,141 @@
 
   <main>
     <section class="hero">
-      <span class="tag">Estúdio de Tatuagem · Nova Friburgo</span>
-      <h1>Seu corpo. Sua história. <span>Minha tinta.</span></h1>
-      <p>
+      <span class="tag reveal" style="--delay: 40ms;">Estúdio de Tatuagem · Nova Friburgo</span>
+      <h1 class="reveal" style="--delay: 120ms;">Seu corpo. Sua história. <span>Minha tinta.</span></h1>
+      <p class="reveal" style="--delay: 200ms;">
         Projetos autorais e exclusivos em Nova Friburgo, pensados para acompanhar a sua trajetória com identidade, traço firme e cuidado em cada etapa.
       </p>
-      <div class="actions">
+      <div class="actions reveal" style="--delay: 280ms;">
         <a href="https://wa.me/5522998705905?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20um%20or%C3%A7amento%20de%20tatuagem%20em%20Nova%20Friburgo." target="_blank" rel="noopener noreferrer" class="btn">Pedir orçamento no WhatsApp</a>
-        <a href="https://www.instagram.com/rdtatuagem/" target="_blank" rel="noopener noreferrer" class="btn-outline">Instagram @rdtatuagem</a>
-        <a href="#trabalho" class="btn-outline">Ver trabalhos</a>
+        <a href="https://www.instagram.com/rdtatuagem/" target="_blank" rel="noopener noreferrer" class="btn-outline">Ver @rdtatuagem</a>
+        <a href="#trabalho" class="btn-outline">Explorar trabalhos</a>
       </div>
     </section>
 
     <section id="trabalho" class="container">
-      <h2>Trabalho</h2>
-      <p class="section-sub">
-        Cada tatuagem é desenvolvida conforme a anatomia, o estilo desejado e a ideia que você quer eternizar.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <h3>Projetos Exclusivos</h3>
-          <p>Desenhos criados sob medida a partir da sua referência e história pessoal.</p>
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">Portfólio · @rdtatuagem</span>
+          <h2>Trabalhos em Destaque</h2>
+          <p class="section-sub">
+            Seleção de 5 demonstrações inspiradas no perfil @rdtatuagem em Nova Friburgo. Substitua cada imagem local quando subir as fotos do Instagram para o repositório.
+          </p>
+        </div>
+        <a href="https://www.instagram.com/rdtatuagem/" target="_blank" rel="noopener noreferrer" class="btn-outline">Abrir perfil no Instagram</a>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Imagem 1 -->
+        <article class="gallery-card reveal">
+          <div class="thumb-wrap">
+            <img src="img/foto1.jpg" alt="Demonstração de tatuagem 1 - @rdtatuagem" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="demo-art" style="display: none;">
+              <span class="demo-badge">Demo 01 · @rdtatuagem</span>
+              <div class="demo-motif">Traço<br/>Firme</div>
+              <span class="demo-foot">Nova Friburgo · RJ</span>
+            </div>
+          </div>
+          <div class="card-meta">
+            <h3>Criação Autoral #01</h3>
+            <p>Estudo de linha, contraste e encaixe anatômico.</p>
+          </div>
         </article>
-        <article class="card">
-          <h3>Sombreamento e Detalhe</h3>
-          <p>Acabamento limpo, contraste equilibrado e atenção aos detalhes em cada sessão.</p>
+
+        <!-- Imagem 2 -->
+        <article class="gallery-card reveal">
+          <div class="thumb-wrap">
+            <img src="img/foto2.jpg" alt="Demonstração de tatuagem 2 - @rdtatuagem" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="demo-art" style="display: none;">
+              <span class="demo-badge">Demo 02 · @rdtatuagem</span>
+              <div class="demo-motif">Sombra<br/>&amp; Volume</div>
+              <span class="demo-foot">Nova Friburgo · RJ</span>
+            </div>
+          </div>
+          <div class="card-meta">
+            <h3>Sombreamento #02</h3>
+            <p>Profundidade suave e acabamento limpo na pele.</p>
+          </div>
         </article>
-        <article class="card">
-          <h3>Atendimento Personalizado</h3>
-          <p>Orientação clara do tamanho, posicionamento e cuidados após a tatuagem.</p>
+
+        <!-- Imagem 3 -->
+        <article class="gallery-card reveal">
+          <div class="thumb-wrap">
+            <img src="img/foto3.jpg" alt="Demonstração de tatuagem 3 - @rdtatuagem" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="demo-art" style="display: none;">
+              <span class="demo-badge">Demo 03 · @rdtatuagem</span>
+              <div class="demo-motif">Arte<br/>Exclusiva</div>
+              <span class="demo-foot">Nova Friburgo · RJ</span>
+            </div>
+          </div>
+          <div class="card-meta">
+            <h3>Projeto Sob Medida #03</h3>
+            <p>Desenho pensado para contar a sua história.</p>
+          </div>
+        </article>
+
+        <!-- Imagem 4 -->
+        <article class="gallery-card reveal">
+          <div class="thumb-wrap">
+            <img src="img/foto4.jpg" alt="Demonstração de tatuagem 4 - @rdtatuagem" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="demo-art" style="display: none;">
+              <span class="demo-badge">Demo 04 · @rdtatuagem</span>
+              <div class="demo-motif">Detalhe<br/>Preciso</div>
+              <span class="demo-foot">Nova Friburgo · RJ</span>
+            </div>
+          </div>
+          <div class="card-meta">
+            <h3>Detalhes &amp; Textura #04</h3>
+            <p>Atenção minuciosa em cada etapa da sessão.</p>
+          </div>
+        </article>
+
+        <!-- Imagem 5 -->
+        <article class="gallery-card reveal">
+          <div class="thumb-wrap">
+            <img src="img/foto5.jpg" alt="Demonstração de tatuagem 5 - @rdtatuagem" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="demo-art" style="display: none;">
+              <span class="demo-badge">Demo 05 · @rdtatuagem</span>
+              <div class="demo-motif">Identidade<br/>Real</div>
+              <span class="demo-foot">Nova Friburgo · RJ</span>
+            </div>
+          </div>
+          <div class="card-meta">
+            <h3>Sessão &amp; Resultado #05</h3>
+            <p>Acompanhe mais trabalhos reais em @rdtatuagem.</p>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="studio" class="container">
-      <h2>O studio</h2>
-      <p class="section-sub">
-        Atendimento em Nova Friburgo com foco em biossegurança, conforto e criação artística para transformar a sua ideia em tatuagem.
-      </p>
+      <div class="section-head reveal">
+        <div>
+          <span class="tag">Nova Friburgo</span>
+          <h2>O studio</h2>
+          <p class="section-sub">
+            Atendimento em Nova Friburgo com foco em biossegurança, conforto e criação artística para transformar a sua ideia em tatuagem.
+          </p>
+        </div>
+      </div>
       <div class="grid">
-        <article class="card">
+        <article class="card reveal">
           <h3>Higiene e Segurança</h3>
           <p>Materiais descartáveis, esterilização rigorosa e ambiente preparado para o seu bem-estar.</p>
         </article>
-        <article class="card">
+        <article class="card reveal">
           <h3>Do Rascunho à Pele</h3>
           <p>Alinhamos o desenho com calma antes de começar para que o resultado faça sentido para você.</p>
+        </article>
+        <article class="card reveal">
+          <h3>Acompanhamento Completo</h3>
+          <p>Suporte claro sobre posicionamento, tamanho e cuidados na cicatrização.</p>
         </article>
       </div>
     </section>
 
     <section id="orcamento" class="container">
-      <div class="cta-box">
+      <div class="cta-box reveal">
         <div>
           <span class="tag">Orçamento · Nova Friburgo</span>
           <h2>Pronto para tirar a ideia do papel?</h2>
@@ -325,5 +665,43 @@
   <footer>
     <p>RD Tatto · Nova Friburgo — Seu corpo. Sua história. Minha tinta. · <a href="https://www.instagram.com/rdtatuagem/" target="_blank" rel="noopener noreferrer">@rdtatuagem</a></p>
   </footer>
+
+  <script>
+    (function () {
+      const progressEl = document.getElementById("scrollProgress");
+      const reveals = document.querySelectorAll(".reveal");
+
+      const updateScroll = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressEl) {
+          progressEl.style.width = pct + "%";
+        }
+      };
+
+      window.addEventListener("scroll", updateScroll, { passive: true });
+      updateScroll();
+
+      if (!("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("is-visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+    })();
+  </script>
 </body>
 </html>
